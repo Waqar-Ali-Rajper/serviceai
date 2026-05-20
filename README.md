@@ -1,50 +1,65 @@
-# Welcome to your Expo app 👋
+# 🔧 ServiceAI
+### AI-Powered Service Orchestrator for Pakistan's Informal Economy
+Built for Google Antigravity Hackathon 2026
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+---
 
-## Get started
+## 🎯 Problem
+Informal service economy (plumbers, electricians, AC technicians, tutors) 
+operates through WhatsApp and phone calls — causing missed bookings, 
+poor matching, and no automation.
 
-1. Install dependencies
+## 💡 Solution
+ServiceAI automates the complete service lifecycle using Google Antigravity:
+- Natural language understanding (English, Urdu, Roman Urdu)
+- AI-powered provider matching
+- Automated booking & confirmation
+- Email notifications
 
-   ```bash
-   npm install
-   ```
+## 🤖 Google Antigravity Usage
+- **Agent:** ServiceAI-Agent (Vertex AI Agent Builder)
+- **Model:** Gemini 2.5 Flash
+- **Role:** Intent parsing, provider ranking, booking orchestration
+- **Traces:** Full reasoning logs available
 
-2. Start the app
+## 🏗️ Architecture
+User Input → Flutter App → Cloud Run → Vertex AI Agent
+→ Intent Parser → Provider Matcher → Booking Agent
+→ Firestore → Email Confirmation
 
-   ```bash
-   npx expo start
-   ```
+## 📱 Features
+- Splash, Login, Signup screens
+- AI intent extraction with confidence score
+- Multi-factor provider ranking (6 factors)
+- Strict service filtering
+- Real-time agent reasoning trace
+- Booking confirmation + email
+- Edge case handling
 
-In the output, you'll find options to open the app in a
+## 🛠️ Tech Stack
+| Layer | Technology |
+|-------|-----------|
+| Mobile App | React Native (Expo) |
+| AI/Agents | Google Antigravity (Vertex AI) |
+| LLM | Gemini 2.5 Flash |
+| Database | Firebase Firestore |
+| Email | EmailJS |
+| Backend | Cloud Run |
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 👥 Team
+- Team Lead: Waqar Ali
+- Challenge: Challenge 2 — AI Service Orchestrator
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
+## 🚀 Setup
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 📋 Matching Factors
+1. Service category match (strict)
+2. Availability
+3. Rating (out of 5)
+4. Distance
+5. On-time score
+6. Budget sensitivity
